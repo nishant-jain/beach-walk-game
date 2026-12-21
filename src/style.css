@@ -1,0 +1,21 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #f4c9a6; overscroll-behavior: none; }
+body { position: fixed; inset: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; cursor: pointer; }
+#hud { position: fixed; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); pointer-events: none; }
+.right { display: flex; gap: 10px; align-items: center; }
+.pill { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; border-radius: 20px; background: rgba(255,255,255,.55); color: #4a3a3a; font-size: 14px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background 2s; }
+.pill b { font-size: 17px; }
+.muted { opacity: .65; }
+#time { height: 34px; font-size: 13px; padding: 0 14px 0 12px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; background: #f09a50; }
+.round { pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.55); color: #4a3a3a; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 0; }
+.round .slash { opacity: 0; }
+.round.off .slash { opacity: 1; }
+.round.off { opacity: .7; }
+#hint { position: fixed; left: 50%; bottom: max(28px, env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 10px 18px; border-radius: 22px; background: rgba(255,255,255,.6); color: #4a3a3a; font-size: 14px; white-space: nowrap; pointer-events: none; transition: opacity 1.5s; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+#hint.hide { opacity: 0; }
+body.night .pill, body.night .round, body.night #hint { background: rgba(30,40,70,.5); color: #e4e8f4; }
+#hud { transition: opacity 2s; }
+body.resting #hud { opacity: .25; }
+body.resting #hint { opacity: 0; }
+@media (max-width: 400px) { #shells .muted { display: none; } .right { gap: 6px; } #time { padding: 0 10px; } }
